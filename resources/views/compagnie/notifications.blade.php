@@ -1,0 +1,20 @@
+@extends('compagnie.layouts.app')
+@section('panel')
+    <div class="notify__area">
+        @foreach($notifications as $notification)
+            <a class="notify__item @if($notification->read_status == 0) unread--notification @endif" href="{{ route('compagnie.notification.read',$notification->id) }}">
+                <div class="notify__thumb bg--primary">
+                    <i class="la la-bell"></i>
+                </div>
+                <div class="notify__content">
+                    <h6 class="title">{{ __($notification->title) }}</h6>
+                    <span class="date"><i class="las la-clock"></i> {{ $notification->created_at->diffForHumans() }}</span>
+                </div>
+            </a>
+        @endforeach
+        {{ paginateLinks($notifications) }}
+    </div>
+@endsection
+@push('breadcrumb-plugins')
+    <a href="{{ route('compagnie.notifications.readAll') }}" class="btn btn--primary">@lang('Mark all as read')</a>
+@endpush
